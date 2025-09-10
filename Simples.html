@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SERVICE - Chaussures</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+    }
+
+    /* ✅ HEADER FIXE EN HAUT */
+    header {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    header h2 {
+      margin: 5px 0;
+      font-size: 1.5rem;
+    }
+
+    /* ✅ Décalage contenu à cause du header fixé */
+    main {
+      padding-top: 120px;
+    }
+
+    section {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 420px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h2 {
+      color: #006400;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      border-color: #006400;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,100,0,0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #006400;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #228B22;
+    }
+
+    #champAutre, #champAutreModele {
+      display: none;
+      margin-top: 10px;
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 600px) {
+      header h2 {
+        font-size: 1.2rem;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Entête fixé -->
+  <header>
+    <h2>🛍️ Boutique de commande en ligne</h2>
+    <h2>JACKSON FASHION</h2>
+  </header>
+
+  <main>
+    <section id="caracteristiques">
+      <h2>LES CARACTÉRISTIQUES DE CHAUSSURES SIMPLES</h2>
+      <form id="formChaussure">
+        
+        <!-- Marque -->
+        <label for="marque">Marque :</label>
+        <select id="marque" name="marque" onchange="afficherChamp()" required>
+          <option value="">-- Choisir une marque --</option>
+          <option value="Nike">Nike</option>
+          <option value="Adidas">Adidas</option>
+          <option value="Gucci">Gucci</option>
+          <option value="autre">Autre</option>
+        </select>
+
+        <div id="champAutre">
+          <label for="autreMarque">Votre marque :</label>
+          <input type="text" id="autreMarque" name="autreMarque" placeholder="Entrez votre marque">
+        </div>
+
+        <!-- Modèle -->
+        <label for="modele">Modèle :</label>
+        <select id="modele" name="modele" onchange="afficherChampModele()" required>
+          <option value="">-- Choisir un modèle --</option>
+          <option value="claquette 3 bandes">Claquette 3 bandes</option>
+          <option value="claquette simple">Claquette simple</option>
+          <option value="autre">Autre</option>
+        </select>
+
+        <div id="champAutreModele">
+          <label for="autreModele">Votre modèle :</label>
+          <input type="text" id="autreModele" name="autreModele" placeholder="Entrez le modèle">
+        </div>
+
+        <!-- Couleur -->
+        <label for="couleur">Couleur :</label>
+        <input type="text" id="couleur" name="couleur" placeholder="Ex: Noir, Blanc, Rouge..." required>
+
+        <!-- Numéro du pied -->
+        <label for="pointure">Numéro de pied :</label>
+        <input type="number" id="pointure" name="pointure" min="20" max="50" placeholder="Ex: 42" required>
+
+        <!-- Nombre de paires -->
+        <label for="quantite">Nombre de paire :</label>
+        <input type="number" id="quantite" name="quantite" min="1" value="1" required>
+
+        <!-- Bouton Suivant -->
+        <button type="button" class="btn" onclick="soumettre()">Suivant</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function afficherChamp() {
+      const select = document.getElementById("marque");
+      const champAutre = document.getElementById("champAutre");
+      const inputAutre = document.getElementById("autreMarque");
+      
+      if (select.value === "autre") {
+        champAutre.style.display = "block";
+        inputAutre.setAttribute("required", "true");
+      } else {
+        champAutre.style.display = "none";
+        inputAutre.removeAttribute("required");
+        inputAutre.value = "";
+      }
+    }
+
+    function afficherChampModele() {
+      const select = document.getElementById("modele");
+      const champAutre = document.getElementById("champAutreModele");
+      const inputAutre = document.getElementById("autreModele");
+
+      if (select.value === "autre") {
+        champAutre.style.display = "block";
+        inputAutre.setAttribute("required", "true");
+      } else {
+        champAutre.style.display = "none";
+        inputAutre.removeAttribute("required");
+        inputAutre.value = "";
+      }
+    }
+
+    function soumettre() {
+      const form = document.getElementById("formChaussure");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // ✅ Récupération des données
+      let data = {
+        type: "Chaussures simples",
+        marque: document.getElementById("marque").value,
+        autreMarque: document.getElementById("autreMarque").value,
+        modele: document.getElementById("modele").value,
+        autreModele: document.getElementById("autreModele").value,
+        couleur: document.getElementById("couleur").value,
+        pointure: document.getElementById("pointure").value,
+        quantite: document.getElementById("quantite").value
+      };
+
+      // 📌 Gestion des "autre"
+      if (data.marque === "autre" && data.autreMarque) {
+        data.marque = data.autreMarque;
+      }
+      if (data.modele === "autre" && data.autreModele) {
+        data.modele = data.autreModele;
+      }
+
+      // ✅ Stockage localStorage
+      localStorage.setItem("chaussuresSimples", JSON.stringify(data));
+
+      // ✅ Redirection vers Info.html
+      window.location.href = "Info.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique de commande en ligne</title>
+  <style>
+  
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      text-align: center; /* tout le texte centré */
+      padding-top: 100px; /* ✅ espace pour que le header fixe ne cache pas le contenu */
+    }
+
+    /* ✅ HEADER FIXE EN HAUT */
+    header {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    header h2 {
+      margin: 5px 0;
+      font-size: 1.5rem;
+    }
+
+    .produits {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .produits h3 {
+      font-size: 26px;
+      color: #006400;
+      margin-bottom: 10px;
+    }
+
+    .produits ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .produits li {
+      margin: 8px 0;
+      font-size: 18px;
+    }
+
+    .produits a {
+      text-decoration: underline;
+      color: #006400;
+      font-weight: bold;
+    }
+
+    .produits a:hover {
+      color: #228B22;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    section h3 {
+      font-size: 22px;
+      color: #006400;
+      margin-bottom: 10px;
+    }
+
+    /* ✅ RESPONSIVE pour petits écrans */
+    @media (max-width: 600px) {
+      header h2 {
+        font-size: 1.2rem;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>🛍️ Boutique de commande en ligne</h2>
+  <h2> JACKSON FASHION</h2>
+</header>
+
+<!-- Liste des produits en haut -->
+<div class="produits">
+  <h3>Chaussures</h3>
+  <ul>
+    <li><a href="Simples.html" onclick="choisirCategorie('Chaussures Simples')">•Simples</a></li>
+    <li><a href="Fermées.html" onclick="choisirCategorie('Chaussures Fermées')">• Fermées</a></li>
+  </ul>
+
+  <h3>Vêtements</h3>
+  <ul>
+    <li><a href="Maillots.html" onclick="choisirCategorie('Maillots')">• Maillots</a></li>
+    <li><a href="T-shirts.html" onclick="choisirCategorie('T-shirts')">• T-shirts</a></li>
+  </ul>
+</div>
+
+<!-- Sections descriptives -->
+<section id="simples">
+  <h3>Description de nos chaussures simples</h3>
+  <p> Nos chaussures simples sont pensées pour offrir confort, style et praticité au quotidien. Légères et résistantes, elles s’adaptent à toutes les occasions : travail, sorties décontractées ou promenades.
+
+Avec leur design épuré et polyvalent, elles se marient facilement avec toutes vos tenues, que ce soit un jeans, un short ou même une tenue plus habillée.</p>
+
+<p> <h4>Points forts :</h4>
+
+Confort optimal : semelles souples et intérieures respirantes pour un usage prolongé.
+
+Style épuré : design minimaliste qui s’adapte à tous les looks.
+
+Polyvalence : idéales pour un usage quotidien, urbain ou casual.
+
+Durabilité : matériaux solides pour accompagner vos pas longtemps.
+</p>
+</section>
+
+<section id="fermees">
+  <h3>Descriptionde nos chaussures fermées</h3>
+  <p> Nos chaussures fermées allient élégance, confort et robustesse pour répondre aux besoins du quotidien comme aux occasions spéciales. Conçues avec des matériaux de qualité, elles offrent un maintien optimal du pied et une durabilité exceptionnelle.
+
+Avec leur design soigné, elles s’adaptent aussi bien aux tenues professionnelles, habillées ou décontractées, et deviennent un incontournable de votre garde-robe.</p>
+
+<p><h4>Points forts :</h4>
+
+Confort assuré : semelles intérieures ergonomiques pour un port agréable toute la journée.
+
+Style élégant : design moderne et raffiné adapté à toutes les occasions.
+
+Polyvalence : idéales pour le bureau, les cérémonies ou les sorties quotidiennes.
+
+Qualité durable : matériaux résistants qui garantissent une longue utilisation.</p>
+</section>
+
+<section id="maillots">
+  <h3>Description de nos maillots</h3>
+  <p>  Nos maillots de collection sont soigneusement sélectionnés pour allier style, confort et authenticité. Conçus avec des matières de qualité, ils garantissent une bonne respirabilité, une résistance durable et une coupe moderne adaptée à tous.
+
+Chaque maillot est pensé pour les fans de football, de basketball et de sport en général, mais aussi pour ceux qui aiment porter un look tendance au quotidien.</p>
+
+<p> <h4>Points forts : </h4>
+
+Authenticité garantie : maillots inspirés des plus grands clubs et sélections nationales.
+
+Confort supérieur : tissus légers et respirants pour rester à l’aise en toute saison.
+
+Style unique : idéal pour les matchs, les sorties ou la collection personnelle.
+
+Variété de modèles : domicile, extérieur, édition limitée et rétro.</p>
+</section>
+
+<section id="tshirts">
+  <h3>Description de nos T-shirts</h3>
+  <p> Nos T-shirts de collection sont conçus pour allier style, confort et qualité. Fabriqués avec des matières douces et respirantes, ils offrent une sensation agréable sur la peau tout en assurant une excellente durabilité.
+
+Disponibles en plusieurs tailles et styles, nos T-shirts s’adaptent aussi bien aux hommes, femmes et jeunes. Que ce soit pour un look décontracté, sportif ou tendance, ils restent le choix idéal pour toutes les occasions.</p>
+
+<p> <h4>Points forts :</h4>
+
+Matières de qualité : coton premium ou mélange respirant pour un confort optimal.
+
+Coupe moderne : ajustée ou ample selon vos préférences.
+
+Polyvalence : parfaits pour le sport, les sorties ou un usage quotidien.
+
+Large choix : disponibles en plusieurs coloris, motifs et modèles exclusifs.
+</p>
+</section>
+
+<script>
+  // ✅ Fonction qui enregistre la catégorie choisie dans localStorage
+  function choisirCategorie(categorie) {
+    localStorage.setItem("categorie", categorie);
+  }
+</script>
+</body>
+</html>

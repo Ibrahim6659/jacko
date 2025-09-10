@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Résumé & Infos Client</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f9; margin:0; padding:0; }
+    header { background:#222; color:white; text-align:center; padding:15px; position:fixed; top:0; left:0; width:100%; z-index:1000; }
+    main { margin-top:120px; padding:20px; }
+    section { background:white; padding:20px; margin:20px auto; max-width:500px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    h2 { color:#006400; text-align:center; }
+    label { display:block; margin-top:10px; font-weight:bold; }
+    input, textarea { width:100%; padding:8px; margin-top:5px; border:1px solid #ccc; border-radius:5px; }
+    button { margin-top:15px; padding:10px; width:100%; background:#006400; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer; }
+    button:hover { background:#228B22; }
+    .resume { margin-top:20px; background:#f9f9f9; padding:15px; border:1px solid #ddd; border-radius:8px;}
+    .resume h3 { margin-top:10px; }
+    #whatsappBtn { background:#25D366; margin-top:10px; display:none; }
+    #whatsappBtn:hover { background:#20b358; }
+  </style>
+</head>
+<body>
+
+<header>
+    <p>Boutique de commande en ligne </p>
+    <p>🛍️ JACKSON FASHION</p>
+</header>
+
+<main>
+  <!-- Formulaire client -->
+  <section>
+    <h2>Informations Client</h2>
+    <form id="clientForm">
+      <label>Nom :</label>
+      <input type="text" id="nom" name="nom" required>
+      <label>Prénom :</label>
+      <input type="text" id="prenom" name="prenom" required>
+      <label>Numéro de téléphone :</label>
+      <input type="text" id="numero" name="numero" placeholder="Ex: +226 XXXXXXXX" required>
+      <label>Résidence (domicile) :</label>
+      <input type="text" id="residence" name="residence" required>
+      <label>Localisation (facultatif) :</label>
+      <input type="text" id="localisation" name="localisation">
+      <button type="submit">Confirmer la commande</button>
+    </form>
+  </section>
+
+  <!-- Résumé complet -->
+  <section class="resume">
+    <h3>🛒 Produits sélectionnés</h3>
+    <div id="produitListe">
+      <p>(Les produits sélectionnés apparaîtront ici)</p>
+    </div>
+
+    <h3>👤 Client</h3>
+    <div id="clientInfos">
+      <p>(Les informations du client apparaîtront ici)</p>
+    </div>
+
+    <button id="whatsappBtn">📩 Envoyer sur WhatsApp</button>
+  </section>
+</main>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  // ✅ Tableau des produits
+  let produits = [];
+  for (let key of params.keys()) {
+    if (key.startsWith("produit")) {
+      const match = key.match(/produit(\d+)_(.+)/);
+      if (match) {
+        const index = parseInt(match[1])-1;
+        const field = match[2];
+        if (!produits[index]) produits[index] = {};
+        produits[index][field] = params.get(key);
+      }
+    }
+  }
+
+  // Affichage des produits
+  const produitListeDiv = document.getElementById("produitListe");
+  produitListeDiv.innerHTML = "";
+  produits.forEach((p, i) => {
+    let html = `<p><strong>${p.type || "Produit " + (i+1)}</strong><br>`;
+    for (let key in p) {
+      if(key !== "type") html += `${key.charAt(0).toUpperCase() + key.slice(1)} : ${p[key]}<br>`;
+    }
+    html += "</p>";
+    produitListeDiv.innerHTML += html;
+  });
+
+  let message = "";
+
+  // ✅ Formulaire client
+  document.getElementById("clientForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const nom = document.getElementById("nom").value;
+    const prenom = document.getElementById("prenom").value;
+    const numero = document.getElementById("numero").value;
+    const residence = document.getElementById("residence").value;
+    const localisation = document.getElementById("localisation").value;
+
+    // Affiche les infos du client
+    document.getElementById("clientInfos").innerHTML = `
+      <p>Nom : ${nom}</p>
+      <p>Prénom : ${prenom}</p>
+      <p>Téléphone : ${numero}</p>
+      <p>Résidence : ${residence}</p>
+      <p>Localisation : ${localisation || "Non précisée"}</p>
+    `;
+
+    // ✅ Message WhatsApp
+    message = "🛍️ *Nouvelle commande*%0A%0A";
+    produits.forEach((p,i)=>{
+      message += "👟 Produit "+(i+1)+"%0A";
+      for (let key in p){
+        message += "- "+(key.charAt(0).toUpperCase()+key.slice(1))+" : "+p[key]+"%0A";
+      }
+      message += "%0A";
+    });
+    message += "👤 *Client*%0A" +
+      "- Nom : "+nom+"%0A"+
+      "- Prénom : "+prenom+"%0A"+
+      "- Téléphone : "+numero+"%0A"+
+      "- Résidence : "+residence+"%0A"+
+      "- Localisation : "+(localisation || "Non précisée");
+
+    document.getElementById("whatsappBtn").style.display = "block";
+    alert("✅ Commande confirmée !");
+  });
+
+  // ✅ Envoi WhatsApp
+  document.getElementById("whatsappBtn").addEventListener("click", function(){
+    const numeroWhatsapp = "22667806710";
+    const url = `https://wa.me/${numeroWhatsapp}?text=${message}`;
+    window.open(url, "_blank");
+  });
+</script>
+
+</body>
+</html>

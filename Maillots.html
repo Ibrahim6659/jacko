@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SERVICE - Maillot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+    }
+
+    /* ✅ HEADER FIXE EN HAUT */
+    header {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    header h2 {
+      margin: 5px 0;
+      font-size: 1.5rem;
+    }
+
+    main {
+      padding-top: 120px;
+    }
+
+    section {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 420px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h2 {
+      color: #006400;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      border-color: #006400;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,100,0,0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #006400;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #228B22;
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 600px) {
+      header h2 {
+        font-size: 1.2rem;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Header -->
+  <header>
+    <h2>🛍️ Boutique de commande en ligne</h2>
+    <h2>JACKSON FASHION</h2>
+  </header>
+
+  <main>
+    <section id="caracteristiques">
+      <h2>LES CARACTÉRISTIQUES DU MAILLOT</h2>
+
+      <form id="formMaillot">
+        <!-- Équipe -->
+        <label for="equipe">Équipe :</label>
+        <input type="text" id="equipe" name="equipe" placeholder="Ex: Real Madrid" required>
+        
+        <!-- Version -->
+        <label for="version">Version :</label>
+        <input type="text" id="version" name="version" placeholder="Ex: SIMPLE ; PRO ; PRO MAX" required>
+        
+        <!-- Couleur -->
+        <label for="couleur">Couleur :</label>
+        <input type="text" id="couleur" name="couleur" placeholder="Ex: Blanc, Rouge..." required>
+        
+        <!-- Taille -->
+        <label for="taille">Taille :</label>
+        <select id="taille" name="taille" required>
+          <option value="">-- Choisir une taille --</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="XXL">XXL</option>
+        </select>
+        
+        <!-- Quantité -->
+        <label for="quantite">Nombre :</label>
+        <input type="number" id="quantite" name="quantite" min="1" value="1" required>
+
+        <!-- Bouton -->
+        <button type="button" class="btn" onclick="soumettreMaillot()">Suivant</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    function soumettreMaillot() {
+      const form = document.getElementById("formMaillot");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // 📌 Récupération des données
+      let data = {
+        type: "Maillot",
+        equipe: document.getElementById("equipe").value,
+        version: document.getElementById("version").value,
+        couleur: document.getElementById("couleur").value,
+        taille: document.getElementById("taille").value,
+        quantite: document.getElementById("quantite").value
+      };
+
+      // 📌 Sauvegarde dans localStorage
+      localStorage.setItem("maillot", JSON.stringify(data));
+
+      // ✅ Redirection vers Info.html
+      window.location.href = "Info.html";
+    }
+  </script>
+
+</body>
+</html>
